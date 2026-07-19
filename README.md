@@ -55,6 +55,10 @@ vendor/maplibre/         MapLibre GL JS 5.24 + pont leaflet-maplibre-gl
 
 ## Publication sur le Play Store (TWA)
 
+> **Guide détaillé pas à pas avec textes de fiche prêts à coller :
+> [docs/play-store.md](docs/play-store.md)** — la bannière 1024×500 est dans
+> `docs/feature-graphic-1024x500.png`.
+
 1. **Déployer la PWA en HTTPS** (obligatoire) : GitHub Pages, Netlify, Cloudflare Pages…
 2. **Données à jour** : populations du millésime INSEE « Populations de référence 2023 »
    (dernier disponible, décret n° 2025-1362 du 26/12/2025) ; prochain millésime attendu
