@@ -1,0 +1,231 @@
+/* Départements de France — styles */
+:root {
+  --bleu-nuit: #1e3a5f;
+  --bleu: #1d6fb8;
+  --fond: #f5f7fa;
+  --texte: #22303e;
+  --carte: #ffffff;
+  --ombre: 0 2px 12px rgba(15, 30, 50, 0.18);
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  height: 100%;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  color: var(--texte);
+  background: var(--fond);
+}
+body { display: flex; flex-direction: column; }
+
+/* ---------- Barre supérieure ---------- */
+#topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--bleu-nuit);
+  color: #fff;
+  z-index: 1100;
+}
+#topbar h1 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+#topbar h1 img { border-radius: 6px; }
+#search {
+  flex: 1;
+  min-width: 0;
+  max-width: 340px;
+  margin-left: auto;
+  padding: 7px 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--texte);
+}
+#search:focus { outline: 2px solid #7fb2e5; background: #fff; }
+#btn-about {
+  border: none;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+#btn-about:hover { background: rgba(255, 255, 255, 0.3); }
+
+/* ---------- Carte ---------- */
+#map { flex: 1; background: #b8d4e8; }
+
+/* Étiquettes géographiques */
+.geo-wrap { background: none; border: none; }
+.geo-lbl {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  white-space: nowrap;
+  text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 5px #fff, 0 1px 4px #fff;
+}
+.lbl-mer {
+  color: #2c6aa0;
+  font-style: italic;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  opacity: 0.9;
+}
+.lbl-cote { color: #a15c14; font-style: italic; font-size: 11px; font-weight: 600; }
+.lbl-ile { color: #0f766e; font-size: 11px; font-weight: 600; }
+.lbl-massif {
+  color: #7c5b3a;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.lbl-sommet { color: #5b4636; font-size: 11px; }
+.lbl-sommet em { font-style: normal; color: #8a7156; }
+.lbl-fleuve { color: #1d6fb8; font-style: italic; font-size: 12px; font-weight: 600; }
+
+/* masquer les petites étiquettes en vue éloignée, les mers en vue rapprochée */
+.zoom-far .lbl-cote, .zoom-far .lbl-ile, .zoom-far .lbl-sommet { display: none; }
+.zoom-near .lbl-mer, .zoom-near .lbl-massif { display: none; }
+
+/* Bouton de localisation */
+.locate-btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--bleu-nuit);
+  cursor: pointer;
+}
+.locate-btn:hover { background: #f4f4f4; }
+
+/* ---------- Panneau d'information ---------- */
+#panel {
+  position: absolute;
+  left: 12px;
+  bottom: 24px;
+  z-index: 1000;
+  width: min(330px, calc(100vw - 24px));
+  background: var(--carte);
+  border-radius: 12px;
+  box-shadow: var(--ombre);
+  padding: 14px 16px;
+}
+#panel h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 18px;
+  padding-right: 28px;
+}
+#p-code {
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--bleu-nuit);
+  color: #fff;
+  border-radius: 6px;
+  padding: 2px 7px;
+}
+#panel dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 14px; }
+#panel dt { color: #5c6b7a; }
+#panel dd { margin: 0; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+#p-chip { width: 12px; height: 12px; border-radius: 3px; display: inline-block; border: 1px solid rgba(0,0,0,0.2); }
+#p-locate-note { margin: 10px 0 0; font-size: 13px; color: var(--bleu); font-weight: 600; }
+.premium-row {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  color: #8a94a0;
+  background: #f2f5f8;
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+#panel .actions { margin-top: 10px; display: flex; gap: 8px; }
+#p-zoom {
+  border: none;
+  background: var(--bleu-nuit);
+  color: #fff;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 13px;
+  cursor: pointer;
+}
+#p-zoom:hover { background: #2b4f7d; }
+#p-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  border: none;
+  background: none;
+  font-size: 18px;
+  color: #7a8794;
+  cursor: pointer;
+  line-height: 1;
+}
+#p-close:hover { color: var(--texte); }
+
+/* ---------- Toast ---------- */
+#toast {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1200;
+  background: rgba(30, 42, 56, 0.95);
+  color: #fff;
+  font-size: 14px;
+  border-radius: 10px;
+  padding: 10px 18px;
+  max-width: calc(100vw - 40px);
+  box-shadow: var(--ombre);
+}
+
+/* ---------- Dialogue À propos ---------- */
+#about {
+  border: none;
+  border-radius: 14px;
+  box-shadow: var(--ombre);
+  padding: 22px 26px;
+  max-width: 480px;
+  width: calc(100vw - 40px);
+  font-size: 14px;
+  line-height: 1.55;
+}
+#about::backdrop { background: rgba(10, 20, 35, 0.55); }
+#about h2 { margin-top: 0; font-size: 18px; }
+#about h3 { font-size: 14px; margin-bottom: 4px; }
+#about ul { margin: 4px 0; padding-left: 20px; }
+#about a { color: var(--bleu); }
+#about-close {
+  border: none;
+  background: var(--bleu-nuit);
+  color: #fff;
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 560px) {
+  #topbar { flex-wrap: wrap; padding: 6px 10px; }
+  #topbar h1 { font-size: 15px; }
+  #search { order: 3; flex-basis: 100%; max-width: none; margin: 4px 0 2px; }
+  #panel { left: 8px; right: 8px; bottom: 8px; width: auto; }
+}

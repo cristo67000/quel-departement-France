@@ -1,0 +1,68 @@
+'use strict';
+/*
+ * Service worker : pré-cache de l'application pour un usage hors ligne.
+ * Stratégie « réseau d'abord, cache en secours » sur les ressources locales,
+ * afin de servir toujours la version la plus fraîche quand le réseau est là.
+ * Les tuiles vectorielles (tiles.openfreemap.org) ne sont pas mises en cache
+ * ici : le cache HTTP du navigateur s'en charge, et le cache applicatif
+ * reste ainsi léger.
+ */
+const VERSION = 'v1.1.0';
+const CACHE = 'france-departements-' + VERSION;
+const ASSETS = [
+  './',
+  'index.html',
+  'confidentialite.html',
+  'manifest.webmanifest',
+  'css/app.css',
+  'css/page.css',
+  'js/app.js',
+  'js/departements-info.js',
+  'js/geographie-data.js',
+  'data/departements.geojson',
+  'data/fleuves.geojson',
+  'vendor/leaflet/leaflet.js',
+  'vendor/leaflet/leaflet.css',
+  'vendor/maplibre/maplibre-gl.js',
+  'vendor/maplibre/maplibre-gl.css',
+  'vendor/maplibre/leaflet-maplibre-gl.js',
+  'vendor/leaflet/images/layers.png',
+  'vendor/leaflet/images/layers-2x.png',
+  'vendor/leaflet/images/marker-icon.png',
+  'vendor/leaflet/images/marker-icon-2x.png',
+  'vendor/leaflet/images/marker-shadow.png',
+  'icons/icon-192.png',
+  'icons/icon-512.png',
+  'icons/icon-maskable-512.png'
+];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (e) => {
+  const url = new URL(e.request.url);
+  if (e.request.method !== 'GET' || url.origin !== self.location.origin) return;
+  e.respondWith(
+    /* cache: 'no-cache' force la revalidation HTTP (304 si inchangé) :
+     * les mises à jour de l'app sont récupérées dès qu'elles existent.
+     * On repart de l'URL pour rester compatible avec les requêtes de navigation. */
+    fetch(e.request.url, { cache: 'no-cache' })
+      .then((resp) => {
+        if (resp.ok) {
+          const copy = resp.clone();
+          caches.open(CACHE).then((c) => c.put(e.request, copy));
+        }
+        return resp;
+      })
+      .catch(() => caches.match(e.request, { ignoreSearch: true }))
+  );
+});
