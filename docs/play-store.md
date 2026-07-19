@@ -14,16 +14,15 @@ novembre 2023, un compte personnel doit faire tester l'app par **12 testeurs pen
 
 ### Option recommandée : GitHub Pages (gratuit, HTTPS automatique)
 
-1. Créer un dépôt public `france-departements` sur [github.com/new](https://github.com/new)
-   (sans README ni .gitignore, le dépôt local existe déjà).
+1. ✅ Fait : dépôt public `quel-departement-France` créé sur GitHub.
 2. Depuis `Desktop/Claude/france-departements` :
    ```powershell
-   git remote add origin https://github.com/VOTRE_COMPTE/france-departements.git
+   git remote add origin https://github.com/cristo67000/quel-departement-France.git
    git push -u origin master
    ```
 3. Sur GitHub : Settings → Pages → Source « Deploy from a branch » → branche `master`,
    dossier `/ (root)` → Save.
-4. L'app sera sur `https://VOTRE_COMPTE.github.io/france-departements/` (2–3 min).
+4. L'app sera sur `https://cristo67000.github.io/quel-departement-France/` (2–3 min).
    Le manifest et le service worker utilisent des chemins relatifs : rien à changer.
 
 Alternatives : Netlify ou Cloudflare Pages (glisser-déposer le dossier dans leur
@@ -38,8 +37,8 @@ permissions changent.
 1. [pwabuilder.com](https://www.pwabuilder.com) → entrer l'URL déployée → *Package for
    stores* → **Android**.
 2. Options :
-   - **Package ID** : `io.github.votrecompte.departements` (ou domaine inversé si domaine
-     personnalisé) — définitif, non modifiable après publication ;
+   - **Package ID** : `io.github.cristo67000.queldepartement` (pas de tirets autorisés)
+     — définitif, non modifiable après publication ;
    - **App name** : Départements de France ; **version** : 1.1.0 ;
    - **Signing key** : « Create new » — **conserver précieusement le fichier `.keystore`
      et ses mots de passe** (dans le zip généré) : sans eux, aucune mise à jour du paquet
@@ -53,7 +52,7 @@ permissions changent.
 
 Copier `assetlinks.json` (du zip PWABuilder) dans le dépôt sous
 `.well-known/assetlinks.json`, puis `git push`. Vérifier ensuite que
-`https://VOTRE_COMPTE.github.io/france-departements/.well-known/assetlinks.json`
+`https://cristo67000.github.io/quel-departement-France/.well-known/assetlinks.json`
 répond. Sans ce fichier, l'app affiche la barre d'adresse Chrome.
 
 ## 5. Fiche Play Console — textes prêts à coller
@@ -109,7 +108,7 @@ répond. Sans ce fichier, l'app affiche la barre d'adresse Chrome.
   l'appareil, jamais stockée ni transmise — cela ne constitue pas une « collecte »
   au sens de Google Play.
 - URL de la politique de confidentialité :
-  `https://VOTRE_COMPTE.github.io/france-departements/confidentialite.html`
+  `https://cristo67000.github.io/quel-departement-France/confidentialite.html`
 
 ## 7. Classification du contenu
 
