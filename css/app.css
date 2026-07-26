@@ -38,11 +38,15 @@ body { display: flex; flex-direction: column; }
   white-space: nowrap;
 }
 #topbar h1 img { border-radius: 6px; }
-#search {
+#search-wrap {
+  position: relative;
   flex: 1;
   min-width: 0;
   max-width: 340px;
   margin-left: auto;
+}
+#search {
+  width: 100%;
   padding: 7px 12px;
   border: none;
   border-radius: 8px;
@@ -51,6 +55,37 @@ body { display: flex; flex-direction: column; }
   color: var(--texte);
 }
 #search:focus { outline: 2px solid #7fb2e5; background: #fff; }
+#search-results {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 1150;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: var(--ombre);
+  max-height: min(360px, calc(100vh - 80px));
+  overflow-y: auto;
+  color: var(--texte);
+}
+.sr-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.sr-item span:first-child { overflow: hidden; text-overflow: ellipsis; }
+.sr-item:hover, .sr-item.active { background: #eaf1f9; }
+.sr-type { font-size: 12px; color: #8a94a0; flex-shrink: 0; }
 #btn-about {
   border: none;
   background: rgba(255, 255, 255, 0.15);
@@ -226,6 +261,36 @@ body { display: flex; flex-direction: column; }
 @media (max-width: 560px) {
   #topbar { flex-wrap: wrap; padding: 6px 10px; }
   #topbar h1 { font-size: 15px; }
-  #search { order: 3; flex-basis: 100%; max-width: none; margin: 4px 0 2px; }
+  #search-wrap { order: 3; flex-basis: 100%; max-width: none; margin: 4px 0 2px; }
   #panel { left: 8px; right: 8px; bottom: 8px; width: auto; }
+}
+
+
+/* ---- Reports du correctif « Cathédrales et Églises de France » v1.0.3 ---- */
+/* Sur écran tactile, 34 px est sous le minimum recommandé (44 px) : on agrandit
+   la cible et on colore le bouton pour le distinguer des contrôles de zoom. */
+@media (pointer: coarse) {
+  .locate-btn {
+    width: 46px;
+    height: 46px;
+    background: var(--bleu-nuit);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+  .locate-btn svg { width: 24px; height: 24px; }
+}
+/* Message persistant : plus lisible, et explicitement refermable au doigt. */
+.toast-sticky {
+  cursor: pointer;
+  text-align: left;
+  line-height: 1.45;
+  padding-right: 34px;
+  max-width: min(420px, calc(100vw - 40px));
+}
+.toast-sticky::after {
+  content: "\2715";
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  opacity: 0.7;
 }

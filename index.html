@@ -18,9 +18,12 @@
 <body>
   <header id="topbar">
     <h1><img src="icons/icon-192.png" alt="" width="28" height="28"> Départements de France</h1>
-    <input id="search" list="dept-list" type="search" placeholder="Rechercher : nom ou n° (ex. 67, Bas-Rhin)"
-           autocomplete="off" aria-label="Rechercher un département">
-    <datalist id="dept-list"></datalist>
+    <div id="search-wrap">
+      <input id="search" type="search" placeholder="Rechercher : commune ou département (ex. Strasbourg, 67, Bas-Rhin)"
+             autocomplete="off" aria-label="Rechercher une commune ou un département"
+             role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="search-results">
+      <ul id="search-results" role="listbox" hidden></ul>
+    </div>
     <button id="btn-about" type="button" aria-label="À propos et confidentialité">ⓘ</button>
   </header>
 
@@ -56,6 +59,7 @@
     <ul>
       <li>Contours des départements : IGN / Etalab (licence ouverte 2.0), via france-geojson</li>
       <li>Population : INSEE, populations de référence 2023 (population municipale, en vigueur au 1ᵉʳ janvier 2026)</li>
+      <li>Communes : API découpage administratif (geo.api.gouv.fr / Etalab), nom, code postal, population</li>
       <li>Cours d'eau : Natural Earth (domaine public)</li>
       <li>Fond de carte : OpenFreeMap © OpenMapTiles — données © contributeurs OpenStreetMap (ODbL)</li>
     </ul>

@@ -7,7 +7,7 @@
  * ici : le cache HTTP du navigateur s'en charge, et le cache applicatif
  * reste ainsi léger.
  */
-const VERSION = 'v1.1.0';
+const VERSION = 'v1.2.0';
 const CACHE = 'france-departements-' + VERSION;
 const ASSETS = [
   './',
@@ -37,7 +37,14 @@ const ASSETS = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  /* `cache: 'reload'` contourne le cache HTTP du navigateur. Sans lui, addAll()
+   * remplit le cache neuf avec les réponses périmées encore détenues par le
+   * navigateur : le nouveau service worker fige alors la version précédente. */
+  e.waitUntil(
+    caches.open(CACHE)
+      .then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: 'reload' }))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate', (e) => {

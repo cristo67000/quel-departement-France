@@ -11,7 +11,8 @@ OpenFreeMap rendu par MapLibre GL (styles Liberty et Positron) :
   altitude, mers et océans, 19 côtes nommées, îles ;
 - **Géolocalisation optionnelle** : « Dans quel département suis-je ? » — calcul
   point-dans-polygone **entièrement local**, aucune donnée n'est transmise ;
-- **Recherche** par nom ou numéro de département ;
+- **Recherche** par nom ou numéro de département, ou par commune (~34 700 communes,
+  nom, code postal, population — chargées à la demande à la première recherche) ;
 - **Hors ligne** : service worker (seuls les fonds de carte nécessitent le réseau —
   les limites des départements restent affichées sans connexion) ;
 - **Freemium préparé** : indicateur `APP.premium` dans `js/app.js` et rangée « version
